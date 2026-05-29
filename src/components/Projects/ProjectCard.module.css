@@ -1,0 +1,134 @@
+.card {
+  display: flex;
+  flex-direction: column;
+  background: var(--card-bg);
+  backdrop-filter: blur(16px);
+  border: 1px solid var(--border);
+  border-radius: 1.25rem;
+  overflow: hidden;
+  box-shadow: var(--glow-card);
+  transition: opacity 0.5s ease, transform 0.5s ease, border-color 0.3s ease,
+    box-shadow 0.35s ease;
+  opacity: 0;
+  transform: translateY(24px);
+}
+
+.card.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.card:hover {
+  border-color: var(--accent);
+  box-shadow: var(--glow-card-hover);
+  transform: translateY(-6px);
+}
+
+.card.visible:hover {
+  transform: translateY(-6px);
+}
+
+.featured {
+  border-color: rgba(99, 102, 241, 0.35);
+  box-shadow: var(--glow-card), 0 0 24px rgba(99, 102, 241, 0.15);
+}
+
+.thumbnail {
+  position: relative;
+  height: 200px;
+  overflow: hidden;
+  background: var(--bg-secondary);
+}
+
+.thumbnailImg {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  display: block;
+  transition: transform 0.45s ease;
+}
+
+.card:hover .thumbnailImg {
+  transform: scale(1.06);
+}
+
+.badge {
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+  padding: 0.3rem 0.75rem;
+  font-size: 0.7rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: white;
+  background: linear-gradient(135deg, var(--accent), var(--accent-secondary));
+  border-radius: 2rem;
+  box-shadow: var(--glow-button);
+}
+
+.body {
+  padding: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+.title {
+  font-size: 1.2rem;
+  font-weight: 600;
+  margin-bottom: 0.5rem;
+}
+
+.description {
+  font-size: 0.9rem;
+  color: var(--text-secondary);
+  line-height: 1.6;
+  margin-bottom: 1rem;
+  flex: 1;
+}
+
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-bottom: 1.25rem;
+}
+
+.tag {
+  padding: 0.25rem 0.65rem;
+  font-size: 0.75rem;
+  font-family: 'JetBrains Mono', monospace;
+  color: var(--accent);
+  background: var(--border);
+  border-radius: 0.35rem;
+  border: 1px solid var(--glass-border);
+  box-shadow: 0 0 12px rgba(99, 102, 241, 0.1);
+}
+
+.links {
+  display: flex;
+  gap: 1rem;
+  margin-top: auto;
+}
+
+.link {
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--accent);
+  transition: color 0.2s ease, transform 0.2s ease;
+}
+
+.link:hover {
+  color: var(--accent-secondary);
+  transform: translateX(2px);
+}
+
+.linkSecondary {
+  color: var(--text-secondary);
+}
+
+.linkSecondary:hover {
+  color: var(--text-primary);
+}

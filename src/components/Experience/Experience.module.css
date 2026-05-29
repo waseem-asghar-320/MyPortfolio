@@ -1,0 +1,15 @@
+.section {
+  padding: 6rem 1.5rem;
+  background: linear-gradient(180deg, transparent, rgba(34, 211, 238, 0.03), transparent);
+}
+
+.container {
+  max-width: 48rem;
+  margin: 0 auto;
+}
+
+.timeline {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}

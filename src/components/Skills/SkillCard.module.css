@@ -1,0 +1,87 @@
+.card {
+  padding: 1.5rem;
+  background: var(--card-bg);
+  backdrop-filter: blur(16px);
+  border: 1px solid var(--border);
+  border-radius: 1rem;
+  box-shadow: var(--glow-card);
+  transition: opacity 0.5s ease, transform 0.5s ease, border-color 0.3s ease,
+    box-shadow 0.35s ease;
+  opacity: 0;
+  transform: translateY(20px);
+}
+
+.card.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.card:hover {
+  border-color: var(--accent);
+  box-shadow: var(--glow-card-hover);
+  transform: translateY(-4px);
+}
+
+.card.visible:hover {
+  transform: translateY(-4px);
+}
+
+.iconWrap {
+  width: 3rem;
+  height: 3rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, var(--accent-glow), transparent);
+  border-radius: 0.75rem;
+  margin-bottom: 1rem;
+  box-shadow: 0 0 16px var(--accent-glow);
+  border: 1px solid var(--glass-border);
+}
+
+.icon {
+  font-size: 1.5rem;
+}
+
+.name {
+  font-size: 1.15rem;
+  font-weight: 600;
+  margin-bottom: 0.5rem;
+}
+
+.description {
+  font-size: 0.875rem;
+  color: var(--text-secondary);
+  line-height: 1.5;
+  margin-bottom: 1.25rem;
+}
+
+.progressWrap {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.progressBar {
+  flex: 1;
+  height: 6px;
+  background: var(--border);
+  border-radius: 3px;
+  overflow: hidden;
+}
+
+.progressFill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--accent), var(--accent-secondary));
+  border-radius: 3px;
+  transition: width 1s cubic-bezier(0.4, 0, 0.2, 1);
+  box-shadow: 0 0 12px var(--accent-glow);
+}
+
+.level {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.75rem;
+  font-weight: 500;
+  color: var(--accent);
+  min-width: 2.5rem;
+}

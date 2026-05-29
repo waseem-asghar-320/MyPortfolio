@@ -1,0 +1,21 @@
+.section {
+  padding: 6rem 1.5rem;
+  background: linear-gradient(180deg, transparent, var(--border) 50%, transparent);
+}
+
+.container {
+  max-width: 72rem;
+  margin: 0 auto;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 1.5rem;
+}
+
+@media (min-width: 900px) {
+  .grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}

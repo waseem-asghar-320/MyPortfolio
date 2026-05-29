@@ -1,0 +1,141 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap');
+
+:root,
+[data-theme='light'] {
+  --bg-primary: #f0f4ff;
+  --bg-secondary: #ffffff;
+  --bg-elevated: rgba(255, 255, 255, 0.85);
+  --text-primary: #0f172a;
+  --text-secondary: #475569;
+  --text-muted: #64748b;
+  --accent: #6366f1;
+  --accent-secondary: #06b6d4;
+  --accent-glow: rgba(99, 102, 241, 0.45);
+  --neon-cyan: #0891b2;
+  --neon-purple: #7c3aed;
+  --border: rgba(99, 102, 241, 0.12);
+  --glass-border: rgba(99, 102, 241, 0.2);
+  --shadow: 0 8px 32px rgba(99, 102, 241, 0.1);
+  --shadow-lg: 0 20px 50px rgba(99, 102, 241, 0.18);
+  --glow-card: 0 4px 20px rgba(99, 102, 241, 0.12), 0 0 0 1px rgba(99, 102, 241, 0.08),
+    inset 0 1px 0 rgba(255, 255, 255, 0.8);
+  --glow-card-hover: 0 12px 40px rgba(99, 102, 241, 0.22), 0 0 24px rgba(6, 182, 212, 0.15),
+    0 0 0 1px rgba(99, 102, 241, 0.25);
+  --glow-button: 0 4px 20px rgba(99, 102, 241, 0.35), 0 0 30px rgba(6, 182, 212, 0.2);
+  --glow-button-hover: 0 8px 32px rgba(99, 102, 241, 0.45), 0 0 48px rgba(6, 182, 212, 0.3);
+  --glow-input-focus: 0 0 0 3px rgba(99, 102, 241, 0.2), 0 0 20px rgba(6, 182, 212, 0.15);
+  --glow-nav: 0 4px 24px rgba(99, 102, 241, 0.15), 0 0 40px rgba(6, 182, 212, 0.08);
+  --gradient-hero: radial-gradient(ellipse 80% 60% at 50% -20%, rgba(99, 102, 241, 0.22), transparent),
+    radial-gradient(ellipse 60% 50% at 100% 0%, rgba(6, 182, 212, 0.15), transparent),
+    radial-gradient(ellipse 50% 40% at 0% 80%, rgba(124, 58, 237, 0.1), transparent);
+  --orb-1: rgba(99, 102, 241, 0.28);
+  --orb-2: rgba(6, 182, 212, 0.22);
+  --card-bg: rgba(255, 255, 255, 0.9);
+  --input-bg: rgba(255, 255, 255, 0.95);
+  --nav-bg: rgba(248, 250, 252, 0.88);
+}
+
+[data-theme='dark'] {
+  --bg-primary: #060a14;
+  --bg-secondary: #0f1629;
+  --bg-elevated: rgba(15, 22, 41, 0.9);
+  --text-primary: #f1f5f9;
+  --text-secondary: #94a3b8;
+  --text-muted: #64748b;
+  --accent: #818cf8;
+  --accent-secondary: #22d3ee;
+  --accent-glow: rgba(129, 140, 248, 0.55);
+  --neon-cyan: #00fff9;
+  --neon-purple: #a855f7;
+  --border: rgba(129, 140, 248, 0.15);
+  --glass-border: rgba(129, 140, 248, 0.2);
+  --shadow: 0 8px 32px rgba(0, 0, 0, 0.45);
+  --shadow-lg: 0 24px 64px rgba(0, 0, 0, 0.55);
+  --glow-card: 0 4px 24px rgba(0, 0, 0, 0.4), 0 0 0 1px rgba(129, 140, 248, 0.12),
+    0 0 20px rgba(129, 140, 248, 0.08);
+  --glow-card-hover: 0 16px 48px rgba(0, 0, 0, 0.5), 0 0 32px rgba(129, 140, 248, 0.25),
+    0 0 48px rgba(34, 211, 238, 0.12), 0 0 0 1px rgba(129, 140, 248, 0.35);
+  --glow-button: 0 4px 24px rgba(129, 140, 248, 0.4), 0 0 40px rgba(34, 211, 238, 0.2);
+  --glow-button-hover: 0 8px 36px rgba(129, 140, 248, 0.55), 0 0 60px rgba(34, 211, 238, 0.35);
+  --glow-input-focus: 0 0 0 3px rgba(129, 140, 248, 0.25), 0 0 24px rgba(34, 211, 238, 0.2);
+  --glow-nav: 0 4px 30px rgba(0, 0, 0, 0.5), 0 0 40px rgba(129, 140, 248, 0.15);
+  --gradient-hero: radial-gradient(ellipse 80% 60% at 50% -20%, rgba(129, 140, 248, 0.28), transparent),
+    radial-gradient(ellipse 60% 50% at 100% 0%, rgba(34, 211, 238, 0.14), transparent),
+    radial-gradient(ellipse 50% 40% at 0% 90%, rgba(168, 85, 247, 0.12), transparent);
+  --orb-1: rgba(129, 140, 248, 0.35);
+  --orb-2: rgba(34, 211, 238, 0.22);
+  --card-bg: rgba(15, 22, 41, 0.85);
+  --input-bg: rgba(6, 10, 20, 0.9);
+  --nav-bg: rgba(6, 10, 20, 0.88);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 5rem;
+}
+
+body {
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+  transition: background-color 0.4s ease, color 0.4s ease;
+  background-image: radial-gradient(ellipse 120% 80% at 50% -30%, rgba(99, 102, 241, 0.08), transparent);
+}
+
+#root {
+  min-height: 100vh;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button {
+  font-family: inherit;
+  cursor: pointer;
+  border: none;
+  background: none;
+}
+
+ul {
+  list-style: none;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+::selection {
+  background: var(--accent);
+  color: white;
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
