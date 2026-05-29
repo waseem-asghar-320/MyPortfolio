@@ -6,6 +6,9 @@ import styles from './Contact.module.css';
 
 const initialForm = { name: '', email: '', subject: '', message: '' };
 
+// Your Vercel backend URL
+const API_URL = 'https://portfolio-backend-opal-three.vercel.app/api/contact';
+
 export default function Contact() {
   const [form, setForm] = useState(initialForm);
   const [status, setStatus] = useState('idle');
@@ -21,7 +24,7 @@ export default function Contact() {
     setStatus('sending');
     
     try {
-      const response = await fetch('http://localhost:3000/api/contact', {
+      const response = await fetch(API_URL, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
@@ -36,6 +39,7 @@ export default function Contact() {
         setForm(initialForm);
         setTimeout(() => setStatus('idle'), 4000);
       } else {
+        console.error('Server error:', data.error);
         setStatus('error');
         setTimeout(() => setStatus('idle'), 4000);
       }
