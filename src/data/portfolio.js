@@ -14,8 +14,8 @@ export const siteMeta = {
   email: 'waseemrana8819@gmail.com',
   location: 'Pakistan',
   social: {
-    github: 'https://github.com',
-    linkedin: 'https://linkedin.com',
+    github: 'https://github.com/waseem-asghar-320',
+    linkedin: 'https://www.linkedin.com/in/waseem-asghar-8046bb397/',
     twitter: 'https://twitter.com',
   },
 };

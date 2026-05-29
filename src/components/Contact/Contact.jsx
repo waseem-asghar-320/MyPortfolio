@@ -16,15 +16,34 @@ export default function Contact() {
     setForm((prev) => ({ ...prev, [name]: value }));
   };
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
     setStatus('sending');
-
-    setTimeout(() => {
-      setStatus('success');
-      setForm(initialForm);
+    
+    try {
+      const response = await fetch('http://localhost:3000/api/contact', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify(form)
+      });
+      
+      const data = await response.json();
+      
+      if (data.success) {
+        setStatus('success');
+        setForm(initialForm);
+        setTimeout(() => setStatus('idle'), 4000);
+      } else {
+        setStatus('error');
+        setTimeout(() => setStatus('idle'), 4000);
+      }
+    } catch (error) {
+      console.error('Error sending message:', error);
+      setStatus('error');
       setTimeout(() => setStatus('idle'), 4000);
-    }, 1200);
+    }
   };
 
   return (
@@ -160,6 +179,12 @@ export default function Contact() {
             {status === 'success' && (
               <p className={styles.successMsg} role="status">
                 Thanks for reaching out! I&apos;ll get back to you soon.
+              </p>
+            )}
+            
+            {status === 'error' && (
+              <p className={styles.errorMsg} role="status">
+                Failed to send message. Please try again.
               </p>
             )}
           </form>
